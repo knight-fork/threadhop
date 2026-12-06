@@ -1,5 +1,8 @@
 # Threadhop
 
+[![npm](https://img.shields.io/npm/v/threadhop)](https://www.npmjs.com/package/threadhop)
+[![Tests](https://github.com/knight-fork/threadhop/actions/workflows/test.yml/badge.svg)](https://github.com/knight-fork/threadhop/actions/workflows/test.yml)
+
 Lossless visible-conversation continuity between coding agent CLIs.
 
 > Threadhop is an independent continuation of
@@ -53,6 +56,15 @@ The package also provides the `cledger` command, so hooks from an earlier
 standalone conversation-ledger install keep working. If you installed
 conversation-ledger globally before, run `npm rm -g conversation-ledger` first
 so the two `cledger` commands don't collide.
+
+**Update** with `npm install -g threadhop@latest`; your hooks and settings stay as
+they are. `threadhop --version` shows what you have.
+
+**Uninstall**: run `threadhop mirror disable`, remove the capture hooks (the
+entries ending in `hook claude-code` in `~/.claude/settings.json` and the
+conversation-ledger block in `~/.codex/config.toml`, or restore the `.bak-*`
+copies setup saved next to them), then `npm rm -g threadhop`. Remove the hooks
+first: once the command is gone, they would fail on every turn.
 
 [docs/CHEATSHEET.md](docs/CHEATSHEET.md) has setup and the everyday commands on
 one page.
@@ -374,6 +386,18 @@ separate from scripted passes. Neither live tier is certified yet, and judging
 full visual layout is separate work.
 
 Updating the vendored libraries: see [src/vendor/README.md](src/vendor/README.md).
+
+### Releasing
+
+```sh
+git switch main && git pull
+npm version patch        # or minor / major: bumps package.json and tags the commit
+npm publish              # runs the full test suite first; asks for npm 2FA
+git push --follow-tags
+```
+
+npm never accepts the same version twice, so every publish needs a new version.
+A new version can take a few minutes to appear on the registry.
 
 ## License
 

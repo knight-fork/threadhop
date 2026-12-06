@@ -18,6 +18,7 @@ git config --global user.email "you@company.com"
 git config --global user.name  "Your Name"
 
 npm install -g threadhop       # includes cledger; nothing else to clone
+# later, to update:  npm install -g threadhop@latest
 threadhop setup --mirror       # record Claude Code + Codex, keep copies in each other's resume list
 ```
 

@@ -1,0 +1,89 @@
+{
+  "schema": "threadhop-candidates/1",
+  "observedAt": "2026-12-16T03:53:03.088Z",
+  "foundation": "f9853f7b38ee1fefdb587748055a18e240efb48c",
+  "releases": [
+    {
+      "cli": "kilo",
+      "package": "@kilocode/cli",
+      "current": "7.8.1",
+      "candidate": "7.9.0",
+      "integrity": "sha512-aQSAamXGb3tInRlZ89N9kJ4F3j2C+BsNCnMBolIKeJiKN2+0hPSJYuZv0u93trz+4UFDGd4XPs5rSuRZLZ5ssA=="
+    },
+    {
+      "cli": "cline",
+      "package": "cline",
+      "current": "3.0.65",
+      "candidate": "3.0.76",
+      "integrity": "sha512-gDi+WV2rKaRXOfGPwfehHJIUhEZpwbSBhI9D4Mgu+KEhrxnJey2JzbTX5pA8HloTqZZD7KyUAWeP9lwU7MLAaQ=="
+    },
+    {
+      "cli": "claude-code",
+      "package": "@anthropic-ai/claude-code",
+      "current": "2.1.284",
+      "candidate": "2.1.348",
+      "integrity": "sha512-k21/BPgQ1JIJCwVS19sMIf5s5dXYMkbNZC0KFYbGu4BMZxG96jyIOFpLOaGnlPFenXK5DKayWLW1Oc4zissufw=="
+    },
+    {
+      "cli": "codex",
+      "package": "@openai/codex",
+      "current": "0.159.0",
+      "candidate": "0.178.0",
+      "integrity": "sha512-DuGFizIjJCu0g9bAfstSBgZDlmAj1IxelDnzWQD0yzRp9AZP/ZSYnf8TcoAUA3znmi+kusmAvqZF+gugeB04AQ=="
+    },
+    {
+      "cli": "gemini-cli",
+      "package": "@google/gemini-cli",
+      "current": "0.61.0",
+      "candidate": "0.74.0",
+      "integrity": "sha512-n/7qpoqgjdYHF3sgkldiYnkUy0Q6HbhcUJXQdxJ55X/luV8OsrIr+aEXP12+bp45tAw6iGprIU9WToTVE+LVaA=="
+    },
+    {
+      "cli": "qwen-code",
+      "package": "@qwen-code/qwen-code",
+      "current": "0.24.6",
+      "candidate": "0.30.3",
+      "integrity": "sha512-tBKDCcACvyqP7Ila6ZcBvmphx00/48MVQvNjCJCKUy753EZGUi2+uigfJBV7a2jxfN4zqG3lPeyUJqHj3vfjjQ=="
+    },
+    {
+      "cli": "opencode",
+      "package": "opencode-ai",
+      "current": "1.18.33",
+      "candidate": "1.19.6",
+      "integrity": "sha512-x0yTvlq3Cyhp3z1IhsNlktLa9M/FSbpMWiDlcGljKMTlBKdHM/um/03JedJa71N2yNlHkOvOPI0H4tbyXuuGwA=="
+    },
+    {
+      "cli": "pi",
+      "package": "@earendil-works/pi-coding-agent",
+      "current": "0.87.1",
+      "candidate": "1.10.0",
+      "integrity": "sha512-9300XHCA+1ZeRH8QeDhA2JVKhDhRAtyUZ5/goIzDMy0dfmNH+K4/wtLZczrSy10KyULW3c2a6E8XLmHqr6rArg=="
+    },
+    {
+      "cli": "copilot",
+      "package": "@github/copilot",
+      "current": "1.0.89",
+      "candidate": "1.0.127",
+      "integrity": "sha512-TL+f3h2BGVbQIJM2X4QmcgwFuIHGoqdYjOmEjCZdF7seaYXuphbbq2GwzDLuj/nKf2xrwNUsXOSWt8L7cFsRMw=="
+    },
+    {
+      "cli": "kimi",
+      "package": "@moonshot-ai/kimi-code",
+      "current": "2.1.1",
+      "candidate": "2.10.1",
+      "integrity": "sha512-8E6z6esfQnTYaiKuXOMrcjdz9Yh32H7MALFDU4cRXtHRFn8VI3/8WsGHxd5epO15SSp9w+fq3RxJVsppSQuYug=="
+    }
+  ],
+  "status": "review-required",
+  "requirements": [
+    "exact candidate versions",
+    "macOS and Linux installed bridge evidence",
+    "no regression in previously passing routes",
+    "maintainer review before changing pins"
+  ],
+  "exclusions": [
+    "no automatic pin promotion",
+    "no paid provider credentials",
+    "native/Python release discovery requires separate checksum/lock review"
+  ]
+}

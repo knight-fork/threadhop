@@ -18,7 +18,7 @@ async function withBox(opts: { identity: boolean; clis: string[] }, fn: (box: Bo
   const home = await mkdtemp(join(tmpdir(), "threadhop-setup-"));
   const bin = join(home, "bin");
   await mkdir(bin);
-  for (const [name, version] of [["claude", "2.1.316 (Claude Code)"], ["codex", "codex-cli 0.146.0"]] as const) {
+  for (const [name, version] of [["claude", "2.1.316 (Claude Code)"], ["codex", "codex-cli 0.146.0"], ["agy", "1.6.1"]] as const) {
     if (!opts.clis.includes(name)) continue;
     await writeFile(join(bin, name), `#!/bin/sh\necho "${version}"\n`);
     await chmod(join(bin, name), 0o755);
@@ -88,6 +88,37 @@ test("setup keeps an existing cledger config and skips mirroring with only one C
     assert.match(r.stdout, /mirroring skipped/);
     assert.doesNotMatch(r.stdout, /\/hooks/);
     assert.equal(existsSync(join(box.home, ".codex", "config.toml")), false);
+  });
+});
+
+test("setup installs Antigravity CLI capture when agy is on PATH, and mirroring still needs both hubs", async () => {
+  await withBox({ identity: true, clis: ["claude", "agy"] }, async (box) => {
+    const r = await run(box, "setup", "--mirror");
+    assert.equal(r.code, 0, r.stderr);
+    const hooks = JSON.parse(await readFile(join(box.home, ".gemini", "config", "hooks.json"), "utf8"));
+    assert.match(hooks.cledger.Stop[0].command, /hook antigravity-cli$/);
+    assert.match(r.stdout, /mirroring skipped: it needs both Claude Code and Codex, and only Claude Code is installed/);
+    assert.match(r.stdout, /start Claude Code or Antigravity CLI inside a git repository/);
+  });
+  await withBox({ identity: true, clis: ["agy"] }, async (box) => {
+    const r = await run(box, "setup");
+    assert.equal(r.code, 0, r.stderr);
+    assert.doesNotMatch(r.stdout, /mirror status/, "mirror status does not report agy, so it is not suggested");
+    assert.equal(existsSync(join(box.home, ".gemini", "config", "hooks.json")), true);
+    assert.equal(existsSync(join(box.home, ".claude", "settings.json")), false);
+  });
+});
+
+test("setup finishes the other CLIs when Antigravity CLI's hooks.json is broken, and reports it", async () => {
+  await withBox({ identity: true, clis: ["claude", "agy"] }, async (box) => {
+    const hooks = join(box.home, ".gemini", "config", "hooks.json");
+    await mkdir(dirname(hooks), { recursive: true });
+    await writeFile(hooks, '{ "mine": { "Stop": [] }, }');
+    const r = await run(box, "setup");
+    assert.equal(r.code, 1);
+    assert.match(r.stderr, /could not install capture for Antigravity CLI/);
+    assert.match(await readFile(join(box.home, ".claude", "settings.json"), "utf8"), /hook claude-code/);
+    assert.equal(await readFile(hooks, "utf8"), '{ "mine": { "Stop": [] }, }', "the broken file is left as it was");
   });
 });
 

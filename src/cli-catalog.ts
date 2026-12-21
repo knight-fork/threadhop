@@ -1,5 +1,7 @@
 /** From conversation-ledger f9853f7 (MIT). Presence is never a support claim.
  * Keep synchronized with cledger's market-relevant roster during maintenance.
+ * antigravity-cli is not in upstream cledger's roster; the vendored ledger (from
+ * knight-fork/conversation-ledger) captures it from agy's Stop hook.
  */
 export interface TargetCli {
   id: string;
@@ -13,6 +15,7 @@ export const CLI_CATALOG = [
   { id: "claude-code", name: "Claude Code", group: "big-player", command: "claude", repository: "anthropics/claude-code" },
   { id: "codex", name: "Codex", group: "big-player", command: "codex", repository: "openai/codex" },
   { id: "gemini-cli", name: "Gemini CLI", group: "big-player", command: "gemini", repository: "google-gemini/gemini-cli" },
+  { id: "antigravity-cli", name: "Antigravity CLI", group: "big-player", command: "agy" },
   { id: "copilot", name: "GitHub Copilot CLI", group: "big-player", command: "copilot", repository: "github/copilot-cli" },
   { id: "cursor", name: "Cursor CLI", group: "big-player", command: "agent" },
   { id: "qwen-code", name: "Qwen Code", group: "big-player", command: "qwen", repository: "QwenLM/qwen-code" },

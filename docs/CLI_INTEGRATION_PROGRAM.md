@@ -7,14 +7,15 @@ implementation or a contributor's dirty sibling checkout for release proof.
 
 ## Scope and acceptance
 
-Follow cledger's market-relevant CLI roster, currently twenty products. A roster
+Follow cledger's market-relevant CLI roster (twenty products) plus Antigravity CLI,
+which the bundled knight-fork/conversation-ledger also captures: twenty-one targets. A roster
 entry has an implemented bootstrap route, but syntax alone is not installed
 certification. Native import writers exist for Claude, Codex, OpenCode, Pi, Qwen, Gemini, Goose
 and Kilo; exact-ID resume is unavailable in the Aider and Continue adapters.
 
 Claude, Codex and OpenCode are the verification hubs. Test every other CLI both into and
-out of each hub, plus hub-to-hub routes. Deduplication yields 108 directed routes,
-216 OS-specific routes, and 432 native-import/bootstrap scenarios. Same-CLI
+out of each hub, plus hub-to-hub routes. Deduplication yields 114 directed routes,
+228 OS-specific routes, and 456 native-import/bootstrap scenarios. Same-CLI
 resume is tested within each scenario, rather than as a separate cross-CLI route.
 Each native-import scenario may ultimately be unsupported; report that explicitly
 rather than substituting a bootstrap pass.
@@ -69,7 +70,7 @@ provider requests and automatic ledger observations before any backfill.
 2. Installed scripted-provider drivers check continuation, tools, capture, lineage
    and native resume. `smoke:interactive` now uses disposable profiles, and the
    old script is a compatibility wrapper.
-3. All twenty targets have bootstrap syntax. `threadhop targets` separates native
+3. All twenty-one targets have bootstrap syntax. `threadhop targets` separates native
    import, exact native resume and bootstrap. Pi/Qwen/Gemini fold foreign tools, visible
    thinking and attachment references into labeled text, preserving content without
    claiming executable native foreign calls.

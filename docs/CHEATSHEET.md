@@ -1,11 +1,11 @@
 # threadhop cheatsheet
 
-Set up a machine that already has **Claude Code** and/or **Codex**, then the
+Set up a machine that already has **Claude Code**, **Codex** and/or **Antigravity CLI** (`agy`), then the
 commands you'll use day to day. Tested on macOS; Linux should work the same.
 
 - **threadhop** continues a conversation from one CLI in another (or from a
   teammate's point), and can keep copies in each CLI's own resume list.
-- **cledger** ([conversation-ledger](https://github.com/evintunador/conversation-ledger))
+- **cledger** ([conversation-ledger](https://github.com/knight-fork/conversation-ledger), continued from Evin Tunador's)
   records your conversations, which threadhop reads. It is bundled with threadhop.
 
 ## 1. Install (once per machine)
@@ -19,12 +19,12 @@ git config --global user.name  "Your Name"
 
 npm install -g threadhop       # includes cledger; nothing else to clone
 # later, to update:  npm install -g threadhop@latest
-threadhop setup --mirror       # record Claude Code + Codex, keep copies in each other's resume list
+threadhop setup --mirror       # record Claude Code, Codex and agy; keep Claude/Codex copies in each other's resume list
 ```
 
 `setup` keeps conversations on this machine (`git push` never uploads them unless
-a repo opts in, see section 3), and installs capture for whichever of Claude Code
-and Codex is on your PATH. Leave out `--mirror` if you don't want copies.
+a repo opts in, see section 3), and installs capture for whichever of Claude Code,
+Codex and Antigravity CLI (`agy`) is on your PATH. Leave out `--mirror` if you don't want copies.
 
 Then, once: open `codex`, type `/hooks`, and approve the new hooks
 (`cledger hook codex`, and `threadhop mirror-trigger codex` if you enabled
@@ -35,7 +35,7 @@ trigger) installed for both CLIs.
 
 ## 2. Every day
 
-Start Claude Code or Codex **inside your project's git repo**. Each turn is
+Start Claude Code, Codex or `agy` **inside your project's git repo**. Each turn is
 recorded into the repo you're in when it ends; outside a repo nothing is
 recorded.
 

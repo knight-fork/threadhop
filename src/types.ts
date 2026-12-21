@@ -10,7 +10,7 @@ export const SUPPORTED_CLIS: CliName[] = CLI_CATALOG.map(cli => cli.id);
 export function parseCliName(input: string): CliName | null {
   const s = input.trim().toLowerCase();
   const normalized = s.replaceAll("_", "-");
-  const aliases: Record<string, CliName> = { claude: "claude-code", "open-code": "opencode", gemini: "gemini-cli", qwen: "qwen-code", agent: "cursor", vibe: "mistral-vibe", "kiro-cli": "kiro", interpreter: "open-interpreter", cn: "continue", kilocode: "kilo" };
+  const aliases: Record<string, CliName> = { claude: "claude-code", "open-code": "opencode", gemini: "gemini-cli", agy: "antigravity-cli", antigravity: "antigravity-cli", qwen: "qwen-code", agent: "cursor", vibe: "mistral-vibe", "kiro-cli": "kiro", interpreter: "open-interpreter", cn: "continue", kilocode: "kilo" };
   return aliases[normalized] ?? CLI_CATALOG.find(cli => cli.id === normalized)?.id ?? null;
 }
 

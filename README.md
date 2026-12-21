@@ -8,7 +8,7 @@ Lossless visible-conversation continuity between coding agent CLIs.
 > foundation this builds on.
 
 [Conversation Ledger](https://github.com/knight-fork/conversation-ledger)
-captures native local transcripts across its twenty-CLI roster incrementally into git
+captures native local transcripts from twenty-one coding CLIs incrementally into git
 notes. Threadhop is the resume layer on top: one picker across CLIs, honest
 session typing, and rehydration of a conversation into a *different* CLI —
 without claiming to transfer hidden reasoning or provider-private state, except
@@ -230,7 +230,7 @@ npm run verify:plan # planned installed-TUI hub matrix (does not launch CLIs)
 ```
 
 The [CLI integration program](docs/CLI_INTEGRATION_PROGRAM.md) documents the
-implemented twenty-target roster, exact-version evidence and known limitations.
+implemented twenty-one-target roster, exact-version evidence and known limitations.
 Claude, Codex, OpenCode, Pi, Qwen, Gemini, Goose and Kilo have native import writers; every
 roster target has a transcript bootstrap route.
 

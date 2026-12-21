@@ -17,13 +17,15 @@ Needs Node.js 20+ and git. Copy-paste:
 git config --global user.email "you@company.com"
 git config --global user.name  "Your Name"
 
-# threadhop and its two libraries, side by side, at the tested versions
+# threadhop and its two libraries, side by side. annals is at its tested version;
+# conversation-ledger is at the merge that adds Antigravity CLI capture, newer than
+# the installed-bridge verification baseline (f9853f7)
 mkdir -p ~/tools && cd ~/tools
 git clone https://github.com/evintunador/annals.git
 git clone https://github.com/knight-fork/conversation-ledger.git
 git clone https://github.com/knight-fork/threadhop.git
 git -C annals checkout -q dcd06c0f724cf3509b2d61dce7d0b537d4d86340
-git -C conversation-ledger checkout -q d028d227721fa1d92ba45f3a92086eef17516111  # adds Antigravity CLI capture
+git -C conversation-ledger checkout -q 36a741be9736ba91e5cd6269a309e2b61c156838
 
 # build, and put `cledger` and `threadhop` (alias `thop`) on your PATH
 (cd annals && npm install)

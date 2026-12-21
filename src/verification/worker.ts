@@ -102,7 +102,8 @@ export async function verifyInstalledBridge(options: WorkerOptions) {
     catch (error) { report.reason = `cli-unavailable: ${String(error)}`; return report; }
     report.targetVersion = version.match(/\d+\.\d+\.\d+/)?.[0] ?? version.trim();
     if (name === "cline") await checked(target.binary, ["auth", "openai-compatible", "--apikey", "TESTONLY-local", "--modelid", "fixture", "--baseurl", provider.endpoint + "/v1"]);
-    if (name === "kiro" || name === "cursor") { report.reason = "Scripted installed bridge driver requires an available isolated provider/auth route"; return report; }
+    // agy has no scripted provider route either: an isolated HOME stops at Google sign-in.
+    if (name === "kiro" || name === "cursor" || name === "antigravity-cli") { report.reason = "Scripted installed bridge driver requires an available isolated provider/auth route"; return report; }
     if (mode === "native-import" && target.supportsNativeImport === false) { report.status = "unsupported"; report.reason = "Native import unavailable; bootstrap is a separate supported route"; return report; }
     if (report.uiMode === "native-export") process.env.EDITOR = "less -R";
     await checked(process.execPath, [options.cledger, "install", name]);

@@ -5,7 +5,7 @@ commands you'll use day to day. Tested on macOS; Linux should work the same.
 
 - **threadhop** continues a conversation from one CLI in another (or from a
   teammate's point), and can keep copies in each CLI's own resume list.
-- **cledger** ([conversation-ledger](https://github.com/evintunador/conversation-ledger))
+- **cledger** ([conversation-ledger](https://github.com/knight-fork/conversation-ledger))
   records your conversations, which threadhop reads. It is installed alongside.
 
 ## 1. Install (once per machine)
@@ -20,7 +20,7 @@ git config --global user.name  "Your Name"
 # threadhop and its two libraries, side by side, at the tested versions
 mkdir -p ~/tools && cd ~/tools
 git clone https://github.com/evintunador/annals.git
-git clone https://github.com/evintunador/conversation-ledger.git
+git clone https://github.com/knight-fork/conversation-ledger.git
 git clone https://github.com/knight-fork/threadhop.git
 git -C annals checkout -q dcd06c0f724cf3509b2d61dce7d0b537d4d86340
 git -C conversation-ledger checkout -q f9853f7b38ee1fefdb587748055a18e240efb48c

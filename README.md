@@ -7,7 +7,7 @@ Lossless visible-conversation continuity between coding agent CLIs.
 > Tunador, used under the MIT License. Thanks to the original project for the
 > foundation this builds on.
 
-[Conversation Ledger](https://github.com/evintunador/conversation-ledger)
+[Conversation Ledger](https://github.com/knight-fork/conversation-ledger)
 captures native local transcripts across its twenty-CLI roster incrementally into git
 notes. Threadhop is the resume layer on top: one picker across CLIs, honest
 session typing, and rehydration of a conversation into a *different* CLI —

@@ -15,8 +15,11 @@ function passing(overrides: Partial<BridgeEvidence> = {}): BridgeEvidence {
 
 test("hub matrix covers both directions and OSes without duplicate hub pairs", () => {
   const cells = bridgeMatrix();
-  assert.equal(cells.length, 432); // 108 directed pairs × two OSes × two modes.
+  // 108 directed pairs among captured CLIs, plus 3 hub → Antigravity (target only), × two OSes × two modes.
+  assert.equal(cells.length, 444);
   assert.equal(new Set(cells.map(scenarioKey)).size, cells.length);
+  assert(cells.some(cell => cell.source === "codex" && cell.target === "antigravity-cli"));
+  assert(!cells.some(cell => cell.source === "antigravity-cli"));
   assert(cells.some(cell => cell.source === "codex" && cell.target === "qwen-code"));
   assert(cells.some(cell => cell.source === "qwen-code" && cell.target === "codex"));
   assert(!cells.some(cell => cell.source === cell.target));
@@ -57,8 +60,8 @@ test("unverified versions, headless substitution and unexplained blockers are re
 
 test("reports keep the full denominator and retain blockers separately from passes", () => {
   const report = buildReport([passing(), passing({ tier: "usual-provider", status: "blocked", reason: "login-required" })]);
-  assert.equal(report.scenarios.length, 432);
-  assert.equal(report.scenarios.filter(cell => cell.status === "not-run").length, 431);
+  assert.equal(report.scenarios.length, 444);
+  assert.equal(report.scenarios.filter(cell => cell.status === "not-run").length, 443);
   const tested = report.scenarios.find(cell => cell.evidence.length)!;
   assert.deepEqual(tested.evidence.map(run => run.status), ["pass", "blocked"]);
   assert.equal(tested.status, undefined);

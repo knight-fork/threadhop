@@ -33,9 +33,10 @@ threadhop resume claude     # resume straight into Claude Code
 threadhop resume opencode   # resume straight into opencode
 threadhop resume qwen       # native visible-text import where format supported
 threadhop resume gemini     # transcript bootstrap
+threadhop resume agy        # transcript bootstrap into Antigravity CLI (target only, see below)
 threadhop mirror codex claude   # keep your recent conversations in these CLIs' own pickers
 threadhop mirror enable codex claude   # ...automatically, after every turn
-threadhop targets           # list implemented routes for all twenty targets
+threadhop targets           # list implemented routes for all twenty-one targets
 threadhop list              # print compatible conversations
 threadhop records --help    # shared cledger records maintenance commands
 
@@ -231,7 +232,14 @@ npm run verify:plan # planned installed-TUI hub matrix (does not launch CLIs)
 The [CLI integration program](docs/CLI_INTEGRATION_PROGRAM.md) documents the
 implemented twenty-target roster, exact-version evidence and known limitations.
 Claude, Codex, OpenCode, Pi, Qwen, Gemini, Goose and Kilo have native import writers; every
-roster target has a transcript bootstrap route. Implemented syntax is distinct
+roster target has a transcript bootstrap route.
+
+Antigravity CLI (`agy`, Homebrew's replacement for the disabled `gemini-cli`
+formula) is a twenty-first, target-only entry. `threadhop resume agy` starts a
+new `agy` session with `--add-dir` pointing at the transcript's directory and
+`--prompt-interactive` carrying the bootstrap prompt. cledger does not capture
+`agy` sessions yet, so `agy` conversations never appear as a source and cannot
+be mirrored. The flags were checked against agy 1.6.1 only. Implemented syntax is distinct
 from installed certification: authentication blockers, native runtime failures,
 and untested versions remain visible in the reports.
 

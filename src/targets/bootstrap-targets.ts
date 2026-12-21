@@ -15,6 +15,8 @@ interface Syntax {
 /** Native --help and cledger's merged installed drivers, not headless aliases. */
 export const BOOTSTRAP_SYNTAX: Partial<Record<CliName, Syntax>> = {
   "gemini-cli": { start: prompt => ["--prompt-interactive", prompt], resume: id => ["--resume", id] },
+  // agy 1.6.1: -i/--prompt-interactive keeps the TUI open; -r/--conversation resumes by ID.
+  "antigravity-cli": { start: prompt => ["--prompt-interactive", prompt], resume: id => ["--conversation", id] },
   "qwen-code": { start: prompt => ["--prompt-interactive", prompt], resume: id => ["--resume", id] },
   copilot: { start: prompt => ["--interactive", prompt], resume: id => ["--resume", id] },
   cursor: { start: prompt => [prompt], resume: id => ["--resume", id] },
@@ -68,7 +70,8 @@ export function bootstrapTarget(name: CliName): TargetAdapter {
       const args = syntax.start(prompt);
       if (name === "aider") args.push("--read", transcriptPath);
       if (name === "gemini-cli" || name === "qwen-code") args.unshift("--include-directories", dirname(transcriptPath));
-      if (name === "copilot") args.unshift("--add-dir", dirname(transcriptPath));
+      // The transcript lives under ~/.threadhop, outside the workspace these CLIs read by default.
+      if (name === "copilot" || name === "antigravity-cli") args.unshift("--add-dir", dirname(transcriptPath));
       const plan = wrap(name, binary, args, cwd, [
         `starting a NEW ${cliLabel(name)} session rehydrated from ${cliLabel(summary.source)} (bootstrap mode)`,
         `transcript: ${transcriptPath}`, "bootstrap does not insert the imported history into native scrollback",

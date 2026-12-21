@@ -1,4 +1,5 @@
 import { TARGET_CLIS } from "./roster.js";
+import { isCaptureSource } from "../cli-catalog.js";
 
 export const HUBS = ["claude-code", "codex", "opencode"] as const;
 export type BridgeMode = "native-import" | "bootstrap";
@@ -13,9 +14,10 @@ export interface BridgeScenario {
   mode: BridgeMode;
 }
 
-/** Both directions through each hub, deduplicated; same-CLI resume is a gate. */
+/** Both directions through each hub, deduplicated; same-CLI resume is a gate.
+ * Target-only CLIs have no captured source, so they appear only as targets. */
 export function bridgeMatrix(): BridgeScenario[] {
-  return TARGET_CLIS.flatMap(source => TARGET_CLIS.flatMap(target => {
+  return TARGET_CLIS.filter(isCaptureSource).flatMap(source => TARGET_CLIS.flatMap(target => {
     if (source.id === target.id || ![source.id, target.id].some(id => HUBS.some(hub => hub === id))) return [];
     return (["darwin", "linux"] as const).flatMap(platform =>
       (["native-import", "bootstrap"] as const).map(mode => ({ source: source.id, target: target.id, platform, mode })));

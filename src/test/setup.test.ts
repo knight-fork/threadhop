@@ -103,8 +103,22 @@ test("setup installs Antigravity CLI capture when agy is on PATH, and mirroring 
   await withBox({ identity: true, clis: ["agy"] }, async (box) => {
     const r = await run(box, "setup");
     assert.equal(r.code, 0, r.stderr);
+    assert.doesNotMatch(r.stdout, /mirror status/, "mirror status does not report agy, so it is not suggested");
     assert.equal(existsSync(join(box.home, ".gemini", "config", "hooks.json")), true);
     assert.equal(existsSync(join(box.home, ".claude", "settings.json")), false);
+  });
+});
+
+test("setup finishes the other CLIs when Antigravity CLI's hooks.json is broken, and reports it", async () => {
+  await withBox({ identity: true, clis: ["claude", "agy"] }, async (box) => {
+    const hooks = join(box.home, ".gemini", "config", "hooks.json");
+    await mkdir(dirname(hooks), { recursive: true });
+    await writeFile(hooks, '{ "mine": { "Stop": [] }, }');
+    const r = await run(box, "setup");
+    assert.equal(r.code, 1);
+    assert.match(r.stderr, /could not install capture for Antigravity CLI/);
+    assert.match(await readFile(join(box.home, ".claude", "settings.json"), "utf8"), /hook claude-code/);
+    assert.equal(await readFile(hooks, "utf8"), '{ "mine": { "Stop": [] }, }', "the broken file is left as it was");
   });
 });
 

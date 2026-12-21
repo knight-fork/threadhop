@@ -66,7 +66,17 @@ export async function setupCommand(flags: SetupFlags): Promise<number> {
     out(`conversations stay on this machine by default (${configPath})`);
   }
 
-  for (const entry of found) out(await INSTALLABLE_ADAPTERS[entry.adapter]!());
+  // One CLI's broken config (say, a hand-edited ~/.gemini/config/hooks.json)
+  // must not stop the others from being set up.
+  const failed: string[] = [];
+  for (const entry of found) {
+    try {
+      out(await INSTALLABLE_ADAPTERS[entry.adapter]!());
+    } catch (error) {
+      failed.push(entry.label);
+      process.stderr.write(`threadhop setup: could not install capture for ${entry.label}: ${error instanceof Error ? error.message : String(error)}\n`);
+    }
+  }
 
   if (flags.mirror) {
     const hubs = found.filter((entry) => MIRROR_HUBS.includes(entry.cli));
@@ -86,6 +96,12 @@ export async function setupCommand(flags: SetupFlags): Promise<number> {
   }
   out(`  - start ${found.map((entry) => entry.label).join(" or ")} inside a git repository; each turn is recorded there`);
   out("  - `threadhop list` / `threadhop resume` to see and continue your conversations");
-  out("  - `threadhop mirror status` checks that capture is installed");
+  if (found.some((entry) => MIRROR_HUBS.includes(entry.cli))) {
+    out("  - `threadhop mirror status` checks that capture is installed");
+  }
+  if (failed.length) {
+    process.stderr.write(`threadhop setup: fix the problem above and run it again to finish ${failed.join(", ")}.\n`);
+    return 1;
+  }
   return 0;
 }

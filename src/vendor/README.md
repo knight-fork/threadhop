@@ -7,7 +7,7 @@ continuation of it, which adds Antigravity CLI capture. See [THIRD_PARTY_NOTICES
 
 | Directory | Upstream | Commit |
 |---|---|---|
-| `conversation-ledger/` | https://github.com/knight-fork/conversation-ledger (continuation of https://github.com/evintunador/conversation-ledger) | `36a741be9736ba91e5cd6269a309e2b61c156838` (0.27.1 plus Antigravity CLI capture; upstream base `f9853f7`) |
+| `conversation-ledger/` | https://github.com/knight-fork/conversation-ledger (continuation of https://github.com/evintunador/conversation-ledger) | `728fe5ca3ec64c2c731564f2c8c647cd1d9ea9a8` (0.27.1 plus Antigravity CLI capture; upstream base `f9853f7`) |
 | `annals/` | https://github.com/evintunador/annals | `dcd06c0f724cf3509b2d61dce7d0b537d4d86340` (0.1.0) |
 
 The package exposes upstream's CLI as `cledger`

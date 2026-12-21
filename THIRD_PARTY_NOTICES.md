@@ -6,7 +6,7 @@ under the MIT License; their copyright notices and license text follow.
 
 | Project | Upstream | Vendored commit | Location |
 |---|---|---|---|
-| conversation-ledger (`cledger`) 0.27.1 | https://github.com/knight-fork/conversation-ledger, continuing https://github.com/evintunador/conversation-ledger | `36a741be9736ba91e5cd6269a309e2b61c156838` | `src/vendor/conversation-ledger/` |
+| conversation-ledger (`cledger`) 0.27.1 | https://github.com/knight-fork/conversation-ledger, continuing https://github.com/evintunador/conversation-ledger | `728fe5ca3ec64c2c731564f2c8c647cd1d9ea9a8` | `src/vendor/conversation-ledger/` |
 | annals 0.1.0 | https://github.com/evintunador/annals | `dcd06c0f724cf3509b2d61dce7d0b537d4d86340` | `src/vendor/annals/` |
 
 Threadhop itself is a continuation of

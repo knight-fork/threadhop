@@ -23,7 +23,7 @@ git clone https://github.com/evintunador/annals.git
 git clone https://github.com/knight-fork/conversation-ledger.git
 git clone https://github.com/knight-fork/threadhop.git
 git -C annals checkout -q dcd06c0f724cf3509b2d61dce7d0b537d4d86340
-git -C conversation-ledger checkout -q f9853f7b38ee1fefdb587748055a18e240efb48c
+git -C conversation-ledger checkout -q d028d227721fa1d92ba45f3a92086eef17516111  # adds Antigravity CLI capture
 
 # build, and put `cledger` and `threadhop` (alias `thop`) on your PATH
 (cd annals && npm install)
@@ -37,6 +37,8 @@ echo '{"transport": {"hook": false, "fetchRefspec": false}}' > ~/.config/cledger
 # record conversations from both CLIs
 cledger install claude-code
 cledger install codex
+# optional: Antigravity CLI (agy); only conversations inside a git repository are recorded
+cledger install antigravity-cli
 
 # optional: after every turn, keep a copy in the other CLI's resume list
 threadhop mirror enable codex claude

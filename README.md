@@ -33,7 +33,7 @@ threadhop resume claude     # resume straight into Claude Code
 threadhop resume opencode   # resume straight into opencode
 threadhop resume qwen       # native visible-text import where format supported
 threadhop resume gemini     # transcript bootstrap
-threadhop resume agy        # transcript bootstrap into Antigravity CLI (target only, see below)
+threadhop resume agy        # transcript bootstrap into Antigravity CLI (see below)
 threadhop mirror codex claude   # keep your recent conversations in these CLIs' own pickers
 threadhop mirror enable codex claude   # ...automatically, after every turn
 threadhop targets           # list implemented routes for all twenty-one targets
@@ -235,11 +235,15 @@ Claude, Codex, OpenCode, Pi, Qwen, Gemini, Goose and Kilo have native import wri
 roster target has a transcript bootstrap route.
 
 Antigravity CLI (`agy`, Homebrew's replacement for the disabled `gemini-cli`
-formula) is a twenty-first, target-only entry. `threadhop resume agy` starts a
-new `agy` session with `--add-dir` pointing at the transcript's directory and
-`--prompt-interactive` carrying the bootstrap prompt. cledger does not capture
-`agy` sessions yet, so `agy` conversations never appear as a source and cannot
-be mirrored. The flags were checked against agy 1.6.1 only. Implemented syntax is distinct
+formula) is the twenty-first entry. `threadhop resume agy` starts a new `agy`
+session with `--add-dir` pointing at the transcript's directory and
+`--prompt-interactive` carrying the bootstrap prompt; an `agy` conversation
+resumes in `agy` exactly with `--conversation <id>`. To make `agy` a source,
+run `cledger install antigravity-cli` (knight-fork/conversation-ledger only):
+it adds a Stop hook to `~/.gemini/config/hooks.json` that captures each turn
+from agy's `transcript_full.jsonl`, and only when the workspace is inside a git
+repository. Mirroring *into* `agy` is refused because agy has no in-place copy
+update. Checked against agy 1.6.1 only. Implemented syntax is distinct
 from installed certification: authentication blockers, native runtime failures,
 and untested versions remain visible in the reports.
 

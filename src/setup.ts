@@ -20,7 +20,11 @@ export interface SetupFlags {
 const SETUP_CLIS = [
   { cli: "claude-code", adapter: "claude-code", label: "Claude Code" },
   { cli: "codex", adapter: "codex", label: "Codex" },
+  { cli: "antigravity-cli", adapter: "antigravity-cli", label: "Antigravity CLI" },
 ] as const;
+
+/** Automatic mirroring runs between these two; agy is captured but never mirrored into. */
+const MIRROR_HUBS = ["claude-code", "codex"];
 
 /** Where cledger reads its per-user settings (see annals redact/config.ts). */
 export function cledgerUserConfigPath(): string {
@@ -45,7 +49,7 @@ export async function setupCommand(flags: SetupFlags): Promise<number> {
   for (const entry of SETUP_CLIS) if (await targetFor(entry.cli).isInstalled()) found.push(entry);
   if (found.length === 0) {
     process.stderr.write(
-      "threadhop setup: neither `claude` (Claude Code) nor `codex` is on PATH. Install one, then run this again.\n" +
+      "threadhop setup: none of `claude` (Claude Code), `codex` or `agy` (Antigravity CLI) is on PATH. Install one, then run this again.\n" +
         "  Other CLIs: `cledger install <cli>` (see `cledger --help`). Nothing was changed.\n",
     );
     return 1;
@@ -65,8 +69,9 @@ export async function setupCommand(flags: SetupFlags): Promise<number> {
   for (const entry of found) out(await INSTALLABLE_ADAPTERS[entry.adapter]!());
 
   if (flags.mirror) {
-    if (found.length < 2) {
-      out(`mirroring skipped: it needs both Claude Code and Codex, and only ${found[0]!.label} is installed`);
+    const hubs = found.filter((entry) => MIRROR_HUBS.includes(entry.cli));
+    if (hubs.length < 2) {
+      out(`mirroring skipped: it needs both Claude Code and Codex, and ${hubs.length ? `only ${hubs[0]!.label} is` : "neither is"} installed`);
     } else {
       out("");
       const code = await enableCommand(["codex", "claude"]);
@@ -79,7 +84,7 @@ export async function setupCommand(flags: SetupFlags): Promise<number> {
   if (found.some((entry) => entry.cli === "codex")) {
     out("  - open `codex` once, type /hooks and approve the new hooks (Codex skips hooks until approved)");
   }
-  out("  - start Claude Code or Codex inside a git repository; each turn is recorded there");
+  out(`  - start ${found.map((entry) => entry.label).join(" or ")} inside a git repository; each turn is recorded there`);
   out("  - `threadhop list` / `threadhop resume` to see and continue your conversations");
   out("  - `threadhop mirror status` checks that capture is installed");
   return 0;

@@ -1,6 +1,7 @@
 /**
- * Vendored into threadhop from evintunador/conversation-ledger at commit
- * f9853f7b38ee1fefdb587748055a18e240efb48c. Upstream read its version from
+ * Vendored into threadhop from knight-fork/conversation-ledger (a continuation
+ * of evintunador/conversation-ledger) at commit
+ * 36a741be9736ba91e5cd6269a309e2b61c156838. Upstream read its version from
  * its own package.json; here that file belongs to threadhop, so the upstream
  * version is pinned so records keep naming the cledger code that wrote them.
  */

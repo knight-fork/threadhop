@@ -3,19 +3,23 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+  # macOS is left out of pushes and pull requests (see the matrix below), so check it weekly.
+  schedule:
+    - cron: '47 3 * * 1'
 permissions:
   contents: read
 jobs:
   test:
     strategy:
       fail-fast: false
-      # Every Node version on Linux. macOS (one Node version) runs only after a
-      # merge to main: GitHub's macOS runners are often unavailable and left
-      # pull requests waiting.
+      # Every Node version on Linux. macOS (one Node version) runs only weekly or
+      # on demand: GitHub's macOS runners are often unavailable, which left pull
+      # requests waiting and marked main red after merges.
       matrix:
         os: [ubuntu-latest]
         node: ['22', '24', '26']
-        include: ${{ fromJSON(github.event_name == 'pull_request' && '[]' || '[{"os":"macos-latest","node":"22"}]') }}
+        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"os":"macos-latest","node":"22"}]' || '[]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

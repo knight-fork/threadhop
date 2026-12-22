@@ -9,14 +9,13 @@ jobs:
   test:
     strategy:
       fail-fast: false
-      # Every Node version on Linux, one on macOS. GitHub runs at most five macOS
-      # jobs at once, and the bridge verification already takes three of them.
+      # Every Node version on Linux. macOS (one Node version) runs only after a
+      # merge to main: GitHub's macOS runners are often unavailable and left
+      # pull requests waiting.
       matrix:
         os: [ubuntu-latest]
         node: ['22', '24', '26']
-        include:
-          - os: macos-latest
-            node: '22'
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[]' || '[{"os":"macos-latest","node":"22"}]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

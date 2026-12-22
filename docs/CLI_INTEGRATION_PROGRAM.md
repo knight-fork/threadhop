@@ -97,6 +97,10 @@ a retained `source-snapshot.json` to establish a real installed-source bridge.
 CLI-to-source-snapshot mapping; those seeds remain immutable across the run. `--runtime-dir` loads the pinned npm
 runtime manifest; native/Python binary overrides use `THREADHOP_VERIFY_*_BINARY`
 and Aider's interpreter uses `THREADHOP_AIDER_PYTHON` (preserve its venv path).
+`--concurrency N` (default 1) runs up to N cells at once. Each cell is already an
+isolated worker with its own HOME and provider port; every seed finishes before
+any route starts, and the result files keep plan order whatever finishes first.
+Hosted CI uses one cell per vCPU.
 
 Reports retain fail, blocked and unsupported results. Exploratory local runs succeed
 only if they earn installed bridge passes. Hosted CI adds `--require-core true`,

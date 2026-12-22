@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, realpath, symlink, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +8,48 @@ import { isolatedEnvironment, runProcess } from "./process.js";
 import type { BridgeMode } from "./matrix.js";
 import { validateLocalModel, validateInferenceProvider, type LocalModelConfig } from "./local-model.js";
 import type { WorkerOptions } from "./worker.js";
+
+const pluginDependencies = new Map<string, Promise<string | undefined>>();
+
+/**
+ * OpenCode installs `@opencode-ai/plugin` into its config directory the first time
+ * it starts with a plugin. In a fresh profile that embedded install can hang with
+ * its registry sockets open: `opencode models` times out and the TUI never draws
+ * (OpenCode 1.18.33, December 2026). With the install already in place it starts
+ * in a second. A profile that has run OpenCode before has done this install, so
+ * every OpenCode cell starts from the same dependencies, installed once with npm.
+ * Returns undefined, leaving cells as they were, when the install is unavailable.
+ */
+export function opencodePluginDependencies(binary: string, cache: string,
+  install = (directory: string) => runProcess("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts"], { cwd: directory, env: process.env, timeoutMs: 300_000 })) {
+  let pending = pluginDependencies.get(binary);
+  if (!pending) { pending = installPluginDependencies(binary, cache, install); pluginDependencies.set(binary, pending); }
+  return pending;
+}
+
+async function installPluginDependencies(binary: string, cache: string, install: (directory: string) => ReturnType<typeof runProcess>) {
+  const home = await realpath(await mkdtemp(join(tmpdir(), "threadhop-opencode-")));
+  try {
+    const probe = await runProcess(binary, ["--version"], { cwd: home, env: isolatedEnvironment(home, process.env.PATH ?? "/usr/bin:/bin"), timeoutMs: 30_000 });
+    const version = probe.stdout.match(/\d+\.\d+\.\d+(?:-[\w.]+)?/)?.[0];
+    if (probe.code !== 0 || !version) return;
+    const directory = join(cache, `opencode-plugin-${version}`), complete = join(directory, ".complete");
+    if (await stat(complete).then(() => true, () => false)) return directory;
+    await rm(directory, { recursive: true, force: true });
+    await mkdir(directory, { recursive: true });
+    await writeFile(join(directory, "package.json"), JSON.stringify({ dependencies: { "@opencode-ai/plugin": version } }, null, 2) + "\n");
+    const result = await install(directory);
+    if (result.code !== 0 || result.timedOut) {
+      process.stderr.write(`Could not preinstall OpenCode plugin dependencies (${result.code}, timeout=${result.timedOut}): ${result.stderr.slice(-500)}\n`);
+      return;
+    }
+    await writeFile(complete, "");
+    return directory;
+  } catch (error) {
+    process.stderr.write(`Could not preinstall OpenCode plugin dependencies: ${String(error)}\n`);
+    return;
+  } finally { await rm(home, { recursive: true, force: true }); }
+}
 
 export async function runInstalledScenario(options: {
   target: CliName; source: CliName; mode: BridgeMode; cledger: string; binary?: string; sourceFile?: string;
@@ -19,6 +61,15 @@ export async function runInstalledScenario(options: {
   for (const path of [bin, join(root, "tmp")]) await mkdir(path, { recursive: true });
   const command = CLI_CATALOG.find(cli => cli.id === options.target)!.command;
   if (options.binary) await symlink(await realpath(options.binary), join(bin, command));
+  if (options.target === "opencode") {
+    const dependencies = await opencodePluginDependencies(options.binary ? await realpath(options.binary) : command, join(options.outputDirectory, ".dependencies"));
+    if (dependencies) {
+      const config = join(root, "config", "opencode");
+      await mkdir(config, { recursive: true });
+      for (const file of ["package.json", "package-lock.json"]) await copyFile(join(dependencies, file), join(config, file));
+      await symlink(join(dependencies, "node_modules"), join(config, "node_modules"));
+    }
+  }
   const cledger = await realpath(options.cledger);
   await writeFile(join(bin, "cledger"), `#!${process.execPath}\nimport(${JSON.stringify(cledger)});\n`, { mode: 0o755 });
   const env = isolatedEnvironment(root, `${bin}:${process.env.PATH ?? "/usr/bin:/bin"}`);

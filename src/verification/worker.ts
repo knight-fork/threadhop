@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -58,7 +59,7 @@ export async function verifyInstalledBridge(options: WorkerOptions) {
     certification: options.sourceFile ? "installed-bridge" : "installed-target-smoke",
     uiMode: (name === "qwen-code" ? "screen-reader" : name === "opencode" && options.source === "gemini-cli" && mode === "native-import" ? "native-export" : "standard") as UiMode, sourceUiMode: "standard" as UiMode,
     sourceVersion: "fixture", targetVersion: "unknown", status: "blocked", gates: {} as Partial<Record<Gate, boolean>>, reason: "", artifacts: [] as string[],
-    observedAt: new Date().toISOString(), exclusions: [...(options.localModel ? [] : ["live model/provider behavior"]), ...(name === "qwen-code" ? ["standard Qwen display mode (the installed fixture uses its interactive screen-reader mode)"] : []), ...(name === "opencode" && options.source === "gemini-cli" && mode === "native-import" ? ["default OpenCode history scrolling (viewed through its native /export action and interactive editor instead)"] : []), ...(name === "kilo" ? ["filesystem snapshots/checkpoints (disabled in the isolated read-only fixture)"] : []), "full visual layout certification", "other CLI versions", "other operating systems"] };
+    observedAt: new Date().toISOString(), exclusions: [...(options.localModel ? [] : ["live model/provider behavior"]), ...(name === "qwen-code" ? ["standard Qwen display mode (the installed fixture uses its interactive screen-reader mode)"] : []), ...(name === "opencode" && options.source === "gemini-cli" && mode === "native-import" ? ["default OpenCode history scrolling (viewed through its native /export action and interactive editor instead)"] : []), ...(name === "kilo" ? ["filesystem snapshots/checkpoints (disabled in the isolated read-only fixture)"] : []), ...(name === "opencode" && existsSync(join(root, "config", "opencode", "package-lock.json")) ? ["OpenCode's first-start plugin dependency install (done beforehand with npm, as in a profile that has run OpenCode before)"] : []), "full visual layout certification", "other CLI versions", "other operating systems"] };
   let provider: Awaited<ReturnType<typeof startBridgeProvider>> | undefined;
   const checked = async (command: string, args: string[], timeoutMs = 20_000) => {
     const result = await runProcess(command, args, { cwd: repoPath, env: process.env, timeoutMs });

@@ -3,6 +3,9 @@ on:
   pull_request:
     paths: ['src/**', 'scripts/**', 'verification/**', 'package*.json', '.github/workflows/installed-bridges.yml']
   workflow_dispatch:
+  # macOS is left out of pull requests (see the matrix below), so check it weekly.
+  schedule:
+    - cron: '17 3 * * 1'
   workflow_call:
     inputs:
       candidates:
@@ -34,10 +37,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # Pull requests run on Linux only: GitHub's macOS runners are often
+        # unavailable and left PRs waiting. The weekly, manual and candidate runs
+        # (workflow_call from a schedule or dispatch) still cover macOS.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest"]') }}
         hub: [claude-code, codex, opencode]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 90
+    # Budget: every job finishes within 20 minutes. With cells side by side (see
+    # --concurrency below) a healthy job takes 7-16 minutes. A job that reaches
+    # this limit means some CLI hangs or got slow; fix it or drop it from the hubs.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,7 +81,9 @@ jobs:
         working-directory: annals
       - run: npm ci
         working-directory: conversation-ledger
-      - run: npm ci && npm test
+      # npm ci builds through the prepare script. The unit tests already run in
+      # the Tests workflow, so they are not repeated in all six jobs here.
+      - run: npm ci
         working-directory: threadhop
       - name: Load the same candidate release plan on both OSes
         if: inputs.candidates == true
@@ -97,9 +108,13 @@ jobs:
         working-directory: threadhop
         env:
           THREADHOP_VERIFY_MISTRAL_VIBE_BINARY: ${{ runner.temp }}/vibe/bin/vibe
+          # Each cell is its own worker process with its own HOME and provider
+          # port, so cells run in parallel: one per vCPU (Linux 4, macOS 3).
+          CONCURRENCY: ${{ runner.os == 'macOS' && '3' || '4' }}
         run: |
           node dist/verification/program.js --cledger "$GITHUB_WORKSPACE/threadhop/dist/vendor/conversation-ledger/cli.js" \
-            --runtime-dir "$RUNNER_TEMP/runtimes" --hub '${{ matrix.hub }}' --require-core true --output "$RUNNER_TEMP/evidence"
+            --runtime-dir "$RUNNER_TEMP/runtimes" --hub '${{ matrix.hub }}' --require-core true --concurrency "$CONCURRENCY" \
+            --output "$RUNNER_TEMP/evidence"
       - name: Retain results including failures and blocked routes
         if: always()
         uses: actions/upload-artifact@v4

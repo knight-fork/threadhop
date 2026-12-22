@@ -37,9 +37,10 @@ jobs:
         os: [ubuntu-latest, macos-latest]
         hub: [claude-code, codex, opencode]
     runs-on: ${{ matrix.os }}
-    # Cells run side by side (see --concurrency below); a healthy job takes about
-    # 10 minutes, so anything near this limit is a hang, not a slow pass.
-    timeout-minutes: 45
+    # Budget: every job finishes within 20 minutes. With cells side by side (see
+    # --concurrency below) a healthy job takes 7-16 minutes. A job that reaches
+    # this limit means some CLI hangs or got slow; fix it or drop it from the hubs.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:

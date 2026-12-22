@@ -9,9 +9,14 @@ jobs:
   test:
     strategy:
       fail-fast: false
+      # Every Node version on Linux, one on macOS. GitHub runs at most five macOS
+      # jobs at once, and the bridge verification already takes three of them.
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
         node: ['22', '24', '26']
+        include:
+          - os: macos-latest
+            node: '22'
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
